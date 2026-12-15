@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import Navbar from '../components/Navbar';
+import { API_URL } from '../config/api'
 export default function Signup() {
   const [credentials, setCredentials] = useState({ name: "", email: "", password: "", geolocation: "" })
   let [address, setAddress] = useState("");
@@ -39,7 +40,7 @@ export default function Signup() {
       }
 
       if (!location) {
-        const response = await fetch("http://localhost:5000/api/auth/getlocation", {
+        const response = await fetch(`${API_URL}/api/auth/getlocation`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -73,7 +74,7 @@ export default function Signup() {
       setAddressStatus("Please enter an address or use current location.");
       return;
     }
-    const response = await fetch("http://localhost:5000/api/auth/createuser", {
+    const response = await fetch(`${API_URL}/api/auth/createuser`, {
       // credentials: 'include',
       // Origin:"http://localhost:3000/login",
       method: 'POST',

@@ -3,6 +3,7 @@ import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
 import { useDispatchCart } from '../components/ContextReducer';
 import { notify } from '../components/NotificationToast';
+import { API_URL } from '../config/api'
 
 export default function MyOrder() {
 
@@ -15,7 +16,7 @@ export default function MyOrder() {
 
     const fetchMyOrder = async () => {
         console.log(localStorage.getItem('userEmail'))
-        await fetch("http://localhost:5000/api/auth/myOrderData", {
+        await fetch(`${API_URL}/api/auth/myOrderData`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -40,7 +41,7 @@ export default function MyOrder() {
     }, [])
 
     const cancelOrder = async (orderDate) => {
-        const response = await fetch("http://localhost:5000/api/auth/cancelOrder", {
+        const response = await fetch(`${API_URL}/api/auth/cancelOrder`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

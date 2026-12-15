@@ -224,3 +224,29 @@ COD, UPI, and card checkout are implemented as application demo flows. Productio
 - Email or SMS notifications
 - Automated unit and end-to-end tests
 - Production deployment
+
+## Deployment
+
+### Backend on Render
+
+1. Create a Web Service from this repository using `render.yaml`.
+2. Set `MONGO_URI` to a MongoDB Atlas connection string.
+3. Set `JWT_SECRET` to a long random value.
+4. Set `CLIENT_URL` to the deployed frontend URL.
+
+Example backend environment values:
+
+```env
+MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/food_delivery_app
+JWT_SECRET=replace-with-a-long-random-secret
+CLIENT_URL=https://your-frontend.vercel.app
+```
+
+### Frontend on Vercel
+
+1. Import this repository into Vercel.
+2. Use the Create React App preset.
+3. Set `REACT_APP_API_URL` to the deployed Render backend URL.
+4. Deploy the project.
+
+The included `vercel.json` configuration rewrites React Router paths to `index.html`.

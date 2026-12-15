@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import Delete from '@material-ui/icons/Delete'
 import { useCart, useDispatchCart } from '../components/ContextReducer';
 import { notify } from '../components/NotificationToast';
+import { API_URL } from '../config/api'
 export default function Cart() {
   let data = useCart();
   let dispatch = useDispatchCart();
@@ -18,7 +19,7 @@ export default function Cart() {
 
   React.useEffect(() => {
     if (deliveryAddress) return
-    fetch("http://localhost:5000/api/auth/getuser", {
+    fetch(`${API_URL}/api/auth/getuser`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -73,7 +74,7 @@ export default function Cart() {
     let finalDeliveryAddress = deliveryAddress.trim()
     if (!finalDeliveryAddress) {
       try {
-        const userResponse = await fetch("http://localhost:5000/api/auth/getuser", {
+        const userResponse = await fetch(`${API_URL}/api/auth/getuser`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -95,7 +96,7 @@ export default function Cart() {
       estimated_delivery: estimatedDelivery,
       delivery_address: finalDeliveryAddress
     }
-    let response = await fetch("http://localhost:5000/api/auth/orderData", {
+    let response = await fetch(`${API_URL}/api/auth/orderData`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
